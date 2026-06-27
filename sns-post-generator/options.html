@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SNS投稿文ジェネレーター — 設定</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --purple:       #7c3aed;
+      --purple-light: #a78bfa;
+      --purple-dark:  #5b21b6;
+      --bg-1: #0f0f19;
+      --bg-2: #14142a;
+      --surface: rgba(255,255,255,0.04);
+      --border:  rgba(255,255,255,0.08);
+      --text:    #e2e8f0;
+      --muted:   #64748b;
+      --danger:  #ef4444;
+      --success: #22c55e;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 32px 20px 60px;
+    }
+
+    .page { max-width: 600px; margin: 0 auto; }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .page-logo {
+      width: 52px;
+      height: 52px;
+      background: linear-gradient(135deg, var(--purple), var(--purple-light));
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      box-shadow: 0 6px 20px rgba(124,58,237,0.4);
+      flex-shrink: 0;
+    }
+
+    .page-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #f1f5f9;
+      line-height: 1.2;
+    }
+
+    .page-subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #f1f5f9;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    select {
+      width: 100%;
+      padding: 12px 14px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      margin-bottom: 16px;
+    }
+
+    input:focus, select:focus {
+      border-color: rgba(124,58,237,0.5);
+      box-shadow: 0 0 0 3px rgba(124,58,237,0.12);
+    }
+
+    input::placeholder { color: var(--muted); }
+    select option { background: #1e1e3a; color: var(--text); }
+
+    .api-key-wrapper {
+      position: relative;
+      margin-bottom: 16px;
+    }
+
+    .api-key-wrapper input {
+      margin-bottom: 0;
+      padding-right: 48px;
+    }
+
+    .toggle-visibility {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 16px;
+      padding: 4px;
+      transition: color 0.2s;
+    }
+
+    .toggle-visibility:hover { color: var(--text); }
+
+    .radio-group {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .radio-card {
+      flex: 1;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+    }
+
+    .radio-card input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .radio-card:hover {
+      border-color: rgba(124,58,237,0.4);
+      background: rgba(124,58,237,0.06);
+    }
+
+    .radio-card.selected {
+      border-color: rgba(124,58,237,0.6);
+      background: rgba(124,58,237,0.1);
+    }
+
+    .radio-card-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #f1f5f9;
+      margin-bottom: 2px;
+      display: block;
+    }
+
+    .radio-card-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .btn-save {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--purple), var(--purple-dark));
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 4px 14px rgba(124,58,237,0.3);
+      margin-top: 4px;
+    }
+
+    .btn-save:hover {
+      background: linear-gradient(135deg, var(--purple-dark), #4c1d95);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(124,58,237,0.4);
+    }
+
+    .btn-save:active { transform: translateY(0); }
+
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: linear-gradient(135deg, #14532d, #166534);
+      border: 1px solid rgba(34,197,94,0.3);
+      color: #86efac;
+      padding: 12px 24px;
+      border-radius: 99px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      white-space: nowrap;
+      z-index: 9999;
+    }
+
+    #toast.show { transform: translateX(-50%) translateY(0); }
+
+    #toast.error {
+      background: linear-gradient(135deg, #7f1d1d, #991b1b);
+      border-color: rgba(239,68,68,0.3);
+      color: #fca5a5;
+    }
+
+    .info-box {
+      background: rgba(124,58,237,0.08);
+      border: 1px solid rgba(124,58,237,0.2);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 12px;
+      color: #c4b5fd;
+      line-height: 1.6;
+      margin-top: 4px;
+    }
+
+    .info-box a { color: var(--purple-light); text-decoration: none; }
+    .info-box a:hover { text-decoration: underline; }
+
+    .api-link {
+      font-size: 12px;
+      color: var(--purple-light);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 12px;
+      transition: opacity 0.2s;
+    }
+
+    .api-link:hover { opacity: 0.8; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="page-header">
+      <div class="page-logo">✨</div>
+      <div>
+        <h1 class="page-title">SNS投稿文ジェネレーター</h1>
+        <p class="page-subtitle">拡張機能の設定</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 class="section-title">🤖 AIプロバイダー</h2>
+      <p class="section-desc">投稿文生成に使用するAIサービスを選択してください。</p>
+
+      <label>プロバイダーを選択</label>
+      <div class="radio-group">
+        <label class="radio-card selected" id="card-gemini" for="provider-gemini">
+          <input type="radio" id="provider-gemini" name="provider" value="gemini" checked />
+          <span class="radio-card-label">✨ Gemini</span>
+          <span class="radio-card-sub">Google・無料枠あり</span>
+        </label>
+        <label class="radio-card" id="card-openai" for="provider-openai">
+          <input type="radio" id="provider-openai" name="provider" value="openai" />
+          <span class="radio-card-label">🧠 OpenAI</span>
+          <span class="radio-card-sub">GPT-4o-mini・有料</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 class="section-title">🔑 APIキー</h2>
+      <p class="section-desc">選択したプロバイダーのAPIキーを入力してください。キーはブラウザ内に安全に保存されます。</p>
+
+      <a class="api-link" id="api-key-link" href="#" target="_blank" rel="noopener noreferrer">
+        🔗 APIキーを取得する →
+      </a>
+
+      <label for="api-key">APIキー</label>
+      <div class="api-key-wrapper">
+        <input
+          type="password"
+          id="api-key"
+          placeholder="APIキーを入力してください..."
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button class="toggle-visibility" id="toggle-key" title="表示/非表示">👁️</button>
+      </div>
+
+      <div class="info-box">
+        🔒 APIキーはお使いのブラウザの安全なストレージに保存され、外部に送信されることはありません。
+        AI生成リクエスト時のみ、選択したAIサービスのサーバーに送信されます。
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 class="section-title">⚙️ 生成設定</h2>
+      <p class="section-desc">投稿文の生成パラメータを設定してください。</p>
+
+      <label for="post-count">生成件数</label>
+      <select id="post-count">
+        <option value="1">1パターン</option>
+        <option value="2">2パターン</option>
+        <option value="3" selected>3パターン（推奨）</option>
+      </select>
+
+      <label for="language">生成言語</label>
+      <select id="language">
+        <option value="ja" selected>🇯🇵 日本語</option>
+        <option value="en">🇺🇸 英語</option>
+        <option value="ja-en">🌐 日本語（英語可）</option>
+      </select>
+    </div>
+
+    <button class="btn-save" id="btn-save">💾 設定を保存する</button>
+  </div>
+
+  <div id="toast">✅ 設定を保存しました</div>
+
+  <script src="options.js"></script>
+</body>
+</html>

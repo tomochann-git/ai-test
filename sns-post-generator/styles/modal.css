@@ -1,0 +1,394 @@
+/* ============================================================
+   modal.css — SNSジェネレーターのモーダルスタイル
+   グラスモーフィズム × ダークモード
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* オーバーレイ */
+#sns-generator-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+  animation: snsOverlayIn 0.25s ease;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+@keyframes snsOverlayIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* メインモーダル */
+#sns-generator-modal {
+  background: linear-gradient(135deg, rgba(15, 15, 25, 0.95) 0%, rgba(20, 20, 40, 0.95) 100%);
+  border: 1px solid rgba(139, 92, 246, 0.35);
+  border-radius: 20px;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.05),
+    0 25px 60px rgba(0, 0, 0, 0.6),
+    0 0 80px rgba(139, 92, 246, 0.15);
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: snsModalIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  color: #e2e8f0;
+}
+
+@keyframes snsModalIn {
+  from { opacity: 0; transform: scale(0.88) translateY(20px); }
+  to   { opacity: 1; transform: scale(1)    translateY(0); }
+}
+
+/* ヘッダー */
+#sns-generator-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 22px 16px;
+  border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+  flex-shrink: 0;
+}
+
+#sns-generator-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#sns-generator-logo {
+  width: 34px;
+  height: 34px;
+  background: linear-gradient(135deg, #7c3aed, #a78bfa);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.4);
+}
+
+#sns-generator-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #f1f5f9;
+  margin: 0;
+  line-height: 1.2;
+}
+
+#sns-generator-subtitle {
+  font-size: 11px;
+  color: #7c3aed;
+  font-weight: 500;
+  margin: 0;
+}
+
+#sns-generator-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #94a3b8;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+#sns-generator-close:hover {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #ef4444;
+}
+
+/* スクロールエリア */
+#sns-generator-body {
+  overflow-y: auto;
+  padding: 18px 22px 22px;
+  flex: 1;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(139, 92, 246, 0.4) transparent;
+}
+
+#sns-generator-body::-webkit-scrollbar { width: 5px; }
+#sns-generator-body::-webkit-scrollbar-track { background: transparent; }
+#sns-generator-body::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.4);
+  border-radius: 99px;
+}
+
+/* 元テキストの要約バナー */
+#sns-generator-summary {
+  background: rgba(124, 58, 237, 0.12);
+  border: 1px solid rgba(124, 58, 237, 0.25);
+  border-radius: 12px;
+  padding: 12px 15px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+#sns-generator-summary-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+#sns-generator-summary-text {
+  font-size: 13px;
+  color: #c4b5fd;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* セクションラベル */
+.sns-generator-section-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 12px;
+}
+
+/* 投稿文カード */
+.sns-post-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 12px;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.sns-post-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  border-radius: 14px 14px 0 0;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.sns-post-card:hover {
+  border-color: rgba(139, 92, 246, 0.4);
+  background: rgba(139, 92, 246, 0.06);
+  transform: translateY(-1px);
+}
+
+.sns-post-card:hover::before { opacity: 1; }
+
+.sns-post-card:nth-child(1)::before { background: linear-gradient(90deg, #7c3aed, #a78bfa); }
+.sns-post-card:nth-child(2)::before { background: linear-gradient(90deg, #0ea5e9, #38bdf8); }
+.sns-post-card:nth-child(3)::before { background: linear-gradient(90deg, #f97316, #fb923c); }
+
+/* トーンバッジ */
+.sns-post-tone {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 99px;
+  margin-bottom: 10px;
+}
+
+.sns-tone-1 { background: rgba(124, 58, 237, 0.2); color: #a78bfa; border: 1px solid rgba(124, 58, 237, 0.3); }
+.sns-tone-2 { background: rgba(14, 165, 233, 0.2); color: #38bdf8; border: 1px solid rgba(14, 165, 233, 0.3); }
+.sns-tone-3 { background: rgba(249, 115, 22, 0.2); color: #fb923c; border: 1px solid rgba(249, 115, 22, 0.3); }
+
+/* 投稿本文 */
+.sns-post-text {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #e2e8f0;
+  margin-bottom: 12px;
+  word-break: break-word;
+}
+
+/* 文字数カウンター */
+.sns-post-charcount {
+  font-size: 11px;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+.sns-charcount-ok   { color: #22c55e; }
+.sns-charcount-warn { color: #f59e0b; }
+.sns-charcount-over { color: #ef4444; }
+
+/* ハッシュタグ */
+.sns-post-hashtags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.sns-hashtag {
+  font-size: 12px;
+  color: #a78bfa;
+  background: rgba(124, 58, 237, 0.12);
+  border: 1px solid rgba(124, 58, 237, 0.2);
+  border-radius: 6px;
+  padding: 3px 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-weight: 500;
+}
+
+.sns-hashtag:hover {
+  background: rgba(124, 58, 237, 0.25);
+  color: #c4b5fd;
+}
+
+/* アクションボタン群 */
+.sns-post-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.sns-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 9px 14px;
+  border-radius: 9px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+  text-decoration: none;
+}
+
+.sns-btn-copy {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: #cbd5e1;
+}
+
+.sns-btn-copy:hover {
+  background: rgba(255,255,255,0.12);
+  color: #f1f5f9;
+}
+
+.sns-btn-copy.sns-btn-copied {
+  background: rgba(34, 197, 94, 0.15);
+  border-color: rgba(34, 197, 94, 0.3);
+  color: #22c55e;
+}
+
+.sns-btn-tweet {
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: #f1f5f9;
+}
+
+.sns-btn-tweet:hover {
+  background: linear-gradient(135deg, #000, #1a1a2e);
+  border-color: rgba(255,255,255,0.25);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+/* ローディングUI */
+#sns-generator-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  gap: 16px;
+}
+
+.sns-spinner {
+  width: 42px;
+  height: 42px;
+  border: 3px solid rgba(124, 58, 237, 0.2);
+  border-top-color: #7c3aed;
+  border-radius: 50%;
+  animation: snsSpin 0.8s linear infinite;
+}
+
+@keyframes snsSpin {
+  to { transform: rotate(360deg); }
+}
+
+.sns-loading-text {
+  font-size: 14px;
+  color: #94a3b8;
+  text-align: center;
+  animation: snsPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes snsPulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+
+/* エラーUI */
+#sns-generator-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 20px;
+  gap: 12px;
+  text-align: center;
+}
+
+#sns-generator-error-icon { font-size: 36px; }
+
+#sns-generator-error-msg {
+  font-size: 14px;
+  color: #fca5a5;
+  line-height: 1.6;
+}
+
+#sns-generator-error-hint {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.sns-btn-options {
+  background: linear-gradient(135deg, #7c3aed, #6d28d9);
+  border: none;
+  color: #fff;
+  border-radius: 9px;
+  padding: 9px 20px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s;
+  margin-top: 4px;
+}
+
+.sns-btn-options:hover {
+  background: linear-gradient(135deg, #6d28d9, #5b21b6);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.4);
+}

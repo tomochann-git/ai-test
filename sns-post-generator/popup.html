@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SNS投稿文ジェネレーター</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #0f0f19 0%, #14142a 100%);
+      color: #e2e8f0;
+      width: 320px;
+      min-height: 380px;
+      overflow: hidden;
+    }
+
+    .popup-header {
+      padding: 18px 18px 14px;
+      border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .popup-logo {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, #7c3aed, #a78bfa);
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 4px 14px rgba(124, 58, 237, 0.4);
+      flex-shrink: 0;
+    }
+
+    .popup-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #f1f5f9;
+      line-height: 1.2;
+    }
+
+    .popup-subtitle {
+      font-size: 11px;
+      color: #7c3aed;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .popup-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .status-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .status-indicator {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .status-dot.ok    { background: #22c55e; box-shadow: 0 0 6px #22c55e; }
+    .status-dot.error { background: #ef4444; box-shadow: 0 0 6px #ef4444; }
+    .status-dot.loading {
+      background: #f59e0b;
+      box-shadow: 0 0 6px #f59e0b;
+      animation: popupPulse 1s ease infinite;
+    }
+
+    @keyframes popupPulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.3; }
+    }
+
+    .status-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #f1f5f9;
+    }
+
+    .status-desc {
+      font-size: 12px;
+      color: #64748b;
+      line-height: 1.5;
+    }
+
+    .guide-card {
+      background: rgba(124, 58, 237, 0.08);
+      border: 1px solid rgba(124, 58, 237, 0.2);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .guide-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #a78bfa;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .guide-steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .guide-steps li {
+      font-size: 12px;
+      color: #94a3b8;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.5;
+    }
+
+    .guide-step-num {
+      width: 18px;
+      height: 18px;
+      background: rgba(124, 58, 237, 0.25);
+      color: #a78bfa;
+      border-radius: 50%;
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .popup-footer {
+      padding: 0 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .popup-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      width: 100%;
+      padding: 11px;
+      border-radius: 10px;
+      border: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .popup-btn-primary {
+      background: linear-gradient(135deg, #7c3aed, #6d28d9);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+    }
+
+    .popup-btn-primary:hover {
+      background: linear-gradient(135deg, #6d28d9, #5b21b6);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(124, 58, 237, 0.4);
+    }
+
+    .popup-btn-secondary {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #94a3b8;
+    }
+
+    .popup-btn-secondary:hover {
+      background: rgba(255,255,255,0.1);
+      color: #e2e8f0;
+    }
+
+    .popup-version {
+      text-align: center;
+      font-size: 10px;
+      color: #334155;
+      padding-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="popup-header">
+    <div class="popup-logo">✨</div>
+    <div>
+      <p class="popup-title">SNS投稿文ジェネレーター</p>
+      <p class="popup-subtitle" id="popup-subtitle">読み込み中...</p>
+    </div>
+  </div>
+
+  <div class="popup-body">
+    <div class="status-card">
+      <div class="status-indicator">
+        <div class="status-dot loading" id="status-dot"></div>
+        <span class="status-label" id="status-label">確認中...</span>
+      </div>
+      <p class="status-desc" id="status-desc">APIキーの設定状況を確認しています</p>
+    </div>
+
+    <div class="guide-card">
+      <p class="guide-title">📖 使い方</p>
+      <ul class="guide-steps">
+        <li>
+          <span class="guide-step-num">1</span>
+          <span>WebページでテキストをD選択する</span>
+        </li>
+        <li>
+          <span class="guide-step-num">2</span>
+          <span>右クリックして「✨ SNS投稿文を生成」をクリック</span>
+        </li>
+        <li>
+          <span class="guide-step-num">3</span>
+          <span>生成された3パターンの投稿文から好みのものを選択</span>
+        </li>
+        <li>
+          <span class="guide-step-num">4</span>
+          <span>「コピー」または「Xで投稿」ボタンで投稿！</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="popup-footer">
+    <button class="popup-btn popup-btn-primary" id="btn-options">⚙️ APIキーを設定する</button>
+  </div>
+
+  <p class="popup-version">SNS投稿文ジェネレーター v1.0.0</p>
+
+  <script src="popup.js"></script>
+</body>
+</html>
